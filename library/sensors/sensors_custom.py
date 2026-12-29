@@ -96,3 +96,86 @@ class ExampleCustomTextOnlyData(CustomDataSource):
     def last_values(self) -> List[float]:
         # If a custom data class only has text values, it won't be possible to display line graph
         pass
+
+
+# Cursor account usage sensors, used by the Cursor_Tokens_0.96Inch theme
+class _CursorUsageSensor(CustomDataSource):
+    def __init__(self):
+        from library import cursor_usage
+        self.cursor_usage = cursor_usage
+        self.usage, self.error = cursor_usage.get_usage()
+
+    def as_numeric(self) -> float:
+        return None
+
+    def as_string(self) -> str:
+        if self.usage is None:
+            return 'n/a'
+        return self.text(self.usage)
+
+    def text(self, usage) -> str:
+        return 'n/a'
+
+    def last_values(self) -> List[float]:
+        return None
+
+
+class _CursorTokenSensor(_CursorUsageSensor):
+    key = 'total'
+
+    def as_numeric(self) -> float:
+        return float(self.usage[self.key]) if self.usage else None
+
+    def text(self, usage) -> str:
+        return self.cursor_usage.format_tokens(usage[self.key])
+
+
+class CursorTotalTokens(_CursorTokenSensor):
+    key = 'total'
+
+
+class CursorInputTokens(_CursorTokenSensor):
+    key = 'input'
+
+
+class CursorOutputTokens(_CursorTokenSensor):
+    key = 'output'
+
+
+class CursorCacheTokens(_CursorTokenSensor):
+    key = 'cache'
+
+
+class CursorTodayTokens(_CursorTokenSensor):
+    key = 'today'
+
+
+class CursorPlanUsage(_CursorUsageSensor):
+    def as_numeric(self) -> float:
+        return self.usage['percent'] if self.usage else 0.0
+
+    def text(self, usage) -> str:
+        return f"{usage['percent']:.0f}%"
+
+
+class CursorTopModel(_CursorUsageSensor):
+    def text(self, usage) -> str:
+        return ('top ' + usage['top_model'])[:14]
+
+
+class CursorResetDate(_CursorUsageSensor):
+    def text(self, usage) -> str:
+        resets_at = usage['resets_at']
+        if resets_at is None:
+            return 'n/a'
+        months = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+        return f'{months[resets_at.month - 1]} {resets_at.day}'
+
+
+class CursorUsageStatus(_CursorUsageSensor):
+    def as_string(self) -> str:
+        if self.error:
+            return self.error
+        if self.usage is None:
+            return 'n/a'
+        return 'upd ' + self.usage['updated_at'].strftime('%H:%M')

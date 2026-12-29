@@ -1,0 +1,264 @@
+# Cursor account token usage for the 0.96-inch display.
+# Data comes from the Cursor session signed in on this machine (see library/cursor_usage.py).
+# Totals cover the current billing cycle and include input, output and cache tokens.
+display:
+  DISPLAY_SIZE: 80x160
+  DISPLAY_ORIENTATION: portrait
+  DISPLAY_RGB_LED: 60, 90, 160
+
+static_images:
+  background:
+    PATH: background.png
+    X: 0
+    Y: 0
+    WIDTH: 80
+    HEIGHT: 160
+
+static_text:
+  title:
+    TEXT: 'CURSOR'
+    X: 40
+    Y: 4
+    WIDTH: 0
+    HEIGHT: 0
+    FONT: fusion-pixel/fusion-pixel-12px-monospaced-zh_hans.otf
+    FONT_SIZE: 12
+    FONT_COLOR: 235, 238, 245
+    BACKGROUND_COLOR: 12, 14, 20
+    BACKGROUND_IMAGE: background.png
+    ALIGN: center
+    ANCHOR: mt
+  cycle:
+    TEXT: 'CYCLE TOKENS'
+    X: 40
+    Y: 19
+    WIDTH: 0
+    HEIGHT: 0
+    FONT: fusion-pixel/fusion-pixel-8px-monospaced-zh_hans.otf
+    FONT_SIZE: 8
+    FONT_COLOR: 140, 148, 165
+    BACKGROUND_COLOR: 12, 14, 20
+    BACKGROUND_IMAGE: background.png
+    ALIGN: center
+    ANCHOR: mt
+  plan:
+    TEXT: 'Plan'
+    X: 4
+    Y: 52
+    WIDTH: 0
+    HEIGHT: 0
+    FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+    FONT_SIZE: 10
+    FONT_COLOR: 140, 148, 165
+    BACKGROUND_COLOR: 12, 14, 20
+    BACKGROUND_IMAGE: background.png
+    ALIGN: left
+    ANCHOR: lt
+  in:
+    TEXT: 'In'
+    X: 4
+    Y: 76
+    WIDTH: 0
+    HEIGHT: 0
+    FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+    FONT_SIZE: 10
+    FONT_COLOR: 140, 148, 165
+    BACKGROUND_COLOR: 12, 14, 20
+    BACKGROUND_IMAGE: background.png
+    ALIGN: left
+    ANCHOR: lt
+  out:
+    TEXT: 'Out'
+    X: 4
+    Y: 88
+    WIDTH: 0
+    HEIGHT: 0
+    FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+    FONT_SIZE: 10
+    FONT_COLOR: 140, 148, 165
+    BACKGROUND_COLOR: 12, 14, 20
+    BACKGROUND_IMAGE: background.png
+    ALIGN: left
+    ANCHOR: lt
+  cache:
+    TEXT: 'Cache'
+    X: 4
+    Y: 100
+    WIDTH: 0
+    HEIGHT: 0
+    FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+    FONT_SIZE: 10
+    FONT_COLOR: 140, 148, 165
+    BACKGROUND_COLOR: 12, 14, 20
+    BACKGROUND_IMAGE: background.png
+    ALIGN: left
+    ANCHOR: lt
+  today:
+    TEXT: 'Today'
+    X: 4
+    Y: 112
+    WIDTH: 0
+    HEIGHT: 0
+    FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+    FONT_SIZE: 10
+    FONT_COLOR: 140, 148, 165
+    BACKGROUND_COLOR: 12, 14, 20
+    BACKGROUND_IMAGE: background.png
+    ALIGN: left
+    ANCHOR: lt
+  reset:
+    TEXT: 'Reset'
+    X: 4
+    Y: 136
+    WIDTH: 0
+    HEIGHT: 0
+    FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+    FONT_SIZE: 10
+    FONT_COLOR: 140, 148, 165
+    BACKGROUND_COLOR: 12, 14, 20
+    BACKGROUND_IMAGE: background.png
+    ALIGN: left
+    ANCHOR: lt
+
+STATS:
+  CUSTOM:
+    # Usage is fetched from Cursor at most once a minute
+    INTERVAL: 60
+    CursorTotalTokens:
+      TEXT:
+        SHOW: true
+        X: 40
+        Y: 29
+        WIDTH: 76
+        HEIGHT: 16
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 20
+        FONT_COLOR: 235, 238, 245
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: center
+        ANCHOR: mt
+    CursorPlanUsage:
+      TEXT:
+        SHOW: true
+        X: 76
+        Y: 52
+        WIDTH: 40
+        HEIGHT: 0
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 10
+        FONT_COLOR: 120, 170, 255
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: right
+        ANCHOR: rt
+      GRAPH:
+        SHOW: true
+        X: 4
+        Y: 63
+        WIDTH: 72
+        HEIGHT: 6
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 120, 170, 255
+        BAR_OUTLINE: true
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+    CursorInputTokens:
+      TEXT:
+        SHOW: true
+        X: 76
+        Y: 76
+        WIDTH: 40
+        HEIGHT: 0
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 10
+        FONT_COLOR: 110, 220, 150
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: right
+        ANCHOR: rt
+    CursorOutputTokens:
+      TEXT:
+        SHOW: true
+        X: 76
+        Y: 88
+        WIDTH: 40
+        HEIGHT: 0
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 10
+        FONT_COLOR: 255, 170, 90
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: right
+        ANCHOR: rt
+    CursorCacheTokens:
+      TEXT:
+        SHOW: true
+        X: 76
+        Y: 100
+        WIDTH: 40
+        HEIGHT: 0
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 10
+        FONT_COLOR: 190, 150, 255
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: right
+        ANCHOR: rt
+    CursorTodayTokens:
+      TEXT:
+        SHOW: true
+        X: 76
+        Y: 112
+        WIDTH: 40
+        HEIGHT: 0
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 10
+        FONT_COLOR: 235, 238, 245
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: right
+        ANCHOR: rt
+    CursorTopModel:
+      TEXT:
+        SHOW: true
+        X: 40
+        Y: 126
+        WIDTH: 76
+        HEIGHT: 0
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 10
+        FONT_COLOR: 120, 170, 255
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: center
+        ANCHOR: mt
+    CursorResetDate:
+      TEXT:
+        SHOW: true
+        X: 76
+        Y: 136
+        WIDTH: 40
+        HEIGHT: 0
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 10
+        FONT_COLOR: 235, 238, 245
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: right
+        ANCHOR: rt
+    CursorUsageStatus:
+      TEXT:
+        SHOW: true
+        X: 40
+        Y: 149
+        WIDTH: 76
+        HEIGHT: 0
+        FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
+        FONT_SIZE: 10
+        FONT_COLOR: 140, 148, 165
+        BACKGROUND_COLOR: 12, 14, 20
+        BACKGROUND_IMAGE: background.png
+        ALIGN: center
+        ANCHOR: mt

@@ -33,6 +33,10 @@ def load_yaml(configfile):
         yamlconfig = yaml.load(stream)
         return yamlconfig
 
+def normalize_path(path_str):
+    """Convert config paths to Path; accept Windows-style separators on any OS."""
+    return Path(str(path_str).replace("\\", "/"))
+
 THEMES_DIR = None
 FONTS_DIR = None
 CONFIG_DIR = None
@@ -53,8 +57,8 @@ def load_config():
     try:
         CONFIG_DATA = load_yaml(Path.cwd() / "config.yaml")
 
-        THEMES_DIR = Path(CONFIG_DATA['config']['THEMES_DIR'])
-        FONTS_DIR = Path(CONFIG_DATA['config']['FONTS_DIR'])
+        THEMES_DIR = normalize_path(CONFIG_DATA['config']['THEMES_DIR'])
+        FONTS_DIR = normalize_path(CONFIG_DATA['config']['FONTS_DIR'])
         
         THEME_DEFAULT = load_yaml(CONFIG_DIR / "default.yaml")
         THEME_SETTING = load_yaml(CONFIG_DIR / "theme_setting.yaml")
@@ -140,14 +144,14 @@ def check_theme_compatible(display_size: str):
 def get_theme_file_path(name):
     global CURRENT_THEME_PATH
     if name:
-        return CURRENT_THEME_PATH / name
+        return CURRENT_THEME_PATH / normalize_path(name)
     else:
         return None
 
 def get_font_path(name):
     global FONTS_DIR
     if name:
-        return FONTS_DIR / name
+        return FONTS_DIR / normalize_path(name)
     else:
         return Path(__file__).parent.parent / "res" / "fonts" / "roboto-mono" / "RobotoMono-Regular.ttf"
 

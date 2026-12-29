@@ -1,13 +1,10 @@
 import os
+import platform
 import library.config as config
 from library.display import display
 from pathlib import Path
 from library.log import logger
 
-from winsdk.windows.media.control import (
-    GlobalSystemMediaTransportControlsSessionManager,
-)
-from winsdk.windows.storage.streams import DataReader, Buffer
 import re
 import io
 from PIL import Image
@@ -15,10 +12,29 @@ import asyncio
 import threading
 import datetime
 
+_IS_WINDOWS = platform.system() == "Windows"
+if _IS_WINDOWS:
+    from winsdk.windows.media.control import (
+        GlobalSystemMediaTransportControlsSessionManager,
+    )
+    from winsdk.windows.storage.streams import DataReader, Buffer
+
 _session_manager = None
 _session = None
 _loop = None
 _loop_thread = None
+
+def _empty_media_info():
+    return {
+        "title": "None",
+        "title_simple": "None",
+        "artist": "None",
+        "album": "None",
+        "thumbnail": None,
+        "start_time": datetime.timedelta(seconds=0),
+        "position": datetime.timedelta(seconds=0),
+        "end_time": datetime.timedelta(seconds=0),
+    }
 
 def simplify_title(title):
     if not title:
@@ -49,6 +65,9 @@ def init_event_loop():
     _loop.run_forever()
 
 async def get_media_info_async():
+    if not _IS_WINDOWS:
+        return _empty_media_info()
+
     global _session_manager, _session
     if _session_manager is None:
         try:
@@ -111,19 +130,13 @@ async def get_media_info_async():
         }
 
         return info_dict
-    return {
-        "title": "None",
-        "title_simple": "None",
-        "artist": "None",
-        "album": "None",
-        "thumbnail": None,
-        "start_time": datetime.timedelta(seconds=0),
-        "position": datetime.timedelta(seconds=0),
-        "end_time": datetime.timedelta(seconds=0),
-    }
+    return _empty_media_info()
 
 def get_media_info():
     """Wrapper to run the async function in the event loop"""
+    if not _IS_WINDOWS:
+        return _empty_media_info()
+
     global _loop, _loop_thread
     
     # Initialize event loop if not already running
@@ -140,16 +153,7 @@ def get_media_info():
         return asyncio.run_coroutine_threadsafe(get_media_info_async(), _loop).result(timeout=5.0)
     except Exception as e:
         print(f"Error in get_media_info: {e}")
-        return {
-            "title": "None",
-            "title_simple": "None",
-            "artist": "None",
-            "album": "None",
-            "thumbnail": None,
-            "start_time": datetime.timedelta(seconds=0),
-            "position": datetime.timedelta(seconds=0),
-            "end_time": datetime.timedelta(seconds=0),
-        }
+        return _empty_media_info()
 
 def timedelta_to_minutes_seconds(td):
     """Convert datetime.timedelta to 'MM:SS' string format"""

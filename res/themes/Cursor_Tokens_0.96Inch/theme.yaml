@@ -14,24 +14,177 @@ static_images:
     WIDTH: 80
     HEIGHT: 160
 
+dynamic_images:
+  # Grok Bot animation
+  SHOW: true
+  BACKGROUND_COLOR: 32, 36, 48
+  BACKGROUND_IMAGE: background.png
+  bot_0:
+    ID: 0
+    PATH: bot/idle.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 14
+  bot_1:
+    ID: 1
+    PATH: bot/blink.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 2
+  bot_2:
+    ID: 2
+    PATH: bot/idle.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 8
+  bot_3:
+    ID: 3
+    PATH: bot/l1.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_4:
+    ID: 4
+    PATH: bot/l2.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_5:
+    ID: 5
+    PATH: bot/left.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 10
+  bot_6:
+    ID: 6
+    PATH: bot/l2.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_7:
+    ID: 7
+    PATH: bot/l1.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_8:
+    ID: 8
+    PATH: bot/r1.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_9:
+    ID: 9
+    PATH: bot/right.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 10
+  bot_10:
+    ID: 10
+    PATH: bot/r1.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_11:
+    ID: 11
+    PATH: bot/up.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 10
+  bot_12:
+    ID: 12
+    PATH: bot/idle.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 6
+  bot_13:
+    ID: 13
+    PATH: bot/wink.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 5
+  bot_14:
+    ID: 14
+    PATH: bot/idle.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 6
+  bot_15:
+    ID: 15
+    PATH: bot/sq.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_16:
+    ID: 16
+    PATH: bot/hop1.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_17:
+    ID: 17
+    PATH: bot/hop2.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 2
+  bot_18:
+    ID: 18
+    PATH: bot/hop1.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+  bot_19:
+    ID: 19
+    PATH: bot/sq.png
+    X: 24
+    Y: 2
+    WIDTH: 32
+    HEIGHT: 22
+    INTERVAL_100mS: 1
+
 static_text:
-  title:
-    TEXT: 'CURSOR'
-    X: 40
-    Y: 4
-    WIDTH: 0
-    HEIGHT: 0
-    FONT: fusion-pixel/fusion-pixel-12px-monospaced-zh_hans.otf
-    FONT_SIZE: 12
-    FONT_COLOR: 235, 238, 245
-    BACKGROUND_COLOR: 12, 14, 20
-    BACKGROUND_IMAGE: background.png
-    ALIGN: center
-    ANCHOR: mt
   cycle:
     TEXT: 'CYCLE TOKENS'
     X: 40
-    Y: 19
+    Y: 29
     WIDTH: 0
     HEIGHT: 0
     FONT: fusion-pixel/fusion-pixel-8px-monospaced-zh_hans.otf
@@ -44,7 +197,7 @@ static_text:
   plan:
     TEXT: 'Plan'
     X: 4
-    Y: 52
+    Y: 58
     WIDTH: 0
     HEIGHT: 0
     FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -57,7 +210,7 @@ static_text:
   in:
     TEXT: 'In'
     X: 4
-    Y: 76
+    Y: 79
     WIDTH: 0
     HEIGHT: 0
     FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -70,7 +223,7 @@ static_text:
   out:
     TEXT: 'Out'
     X: 4
-    Y: 88
+    Y: 90
     WIDTH: 0
     HEIGHT: 0
     FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -83,7 +236,7 @@ static_text:
   cache:
     TEXT: 'Cache'
     X: 4
-    Y: 100
+    Y: 101
     WIDTH: 0
     HEIGHT: 0
     FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -109,7 +262,7 @@ static_text:
   reset:
     TEXT: 'Reset'
     X: 4
-    Y: 136
+    Y: 137
     WIDTH: 0
     HEIGHT: 0
     FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -128,7 +281,7 @@ STATS:
       TEXT:
         SHOW: true
         X: 40
-        Y: 29
+        Y: 38
         WIDTH: 76
         HEIGHT: 16
         FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -142,7 +295,7 @@ STATS:
       TEXT:
         SHOW: true
         X: 76
-        Y: 52
+        Y: 58
         WIDTH: 40
         HEIGHT: 0
         FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -155,9 +308,9 @@ STATS:
       GRAPH:
         SHOW: true
         X: 4
-        Y: 63
+        Y: 69
         WIDTH: 72
-        HEIGHT: 6
+        HEIGHT: 5
         MIN_VALUE: 0
         MAX_VALUE: 100
         BAR_COLOR: 120, 170, 255
@@ -168,7 +321,7 @@ STATS:
       TEXT:
         SHOW: true
         X: 76
-        Y: 76
+        Y: 79
         WIDTH: 40
         HEIGHT: 0
         FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -182,7 +335,7 @@ STATS:
       TEXT:
         SHOW: true
         X: 76
-        Y: 88
+        Y: 90
         WIDTH: 40
         HEIGHT: 0
         FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -196,7 +349,7 @@ STATS:
       TEXT:
         SHOW: true
         X: 76
-        Y: 100
+        Y: 101
         WIDTH: 40
         HEIGHT: 0
         FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -238,7 +391,7 @@ STATS:
       TEXT:
         SHOW: true
         X: 76
-        Y: 136
+        Y: 137
         WIDTH: 40
         HEIGHT: 0
         FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf
@@ -252,7 +405,7 @@ STATS:
       TEXT:
         SHOW: true
         X: 40
-        Y: 149
+        Y: 150
         WIDTH: 76
         HEIGHT: 0
         FONT: fusion-pixel/fusion-pixel-10px-monospaced-zh_hans.otf

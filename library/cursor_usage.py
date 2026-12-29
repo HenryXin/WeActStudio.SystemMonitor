@@ -161,22 +161,37 @@ def _fetch(token):
         today = _call(session, 'GetAggregatedUsageEvents', {
             'teamId': -1, 'startDate': str(int(midnight.timestamp() * 1000)), 'endDate': str(now_ms),
         })
+        try:
+            plan_info = _call(session, 'GetPlanInfo').get('planInfo') or {}
+        except Exception:
+            plan_info = {}
     finally:
         session.close()
 
     models = {}
+    model_list = []
     for entry in cycle.get('aggregations') or []:
         total = _tokens(entry, prefix='')['total']
         if total:
-            family = _model_family(entry.get('modelIntent'))
+            name = str(entry.get('modelIntent') or 'unknown')
+            family = _model_family(name)
             models[family] = models.get(family, 0) + total
+            model_list.append(('auto' if name == 'default' else name, total))
+    model_list.sort(key=lambda item: item[1], reverse=True)
 
     plan = period.get('planUsage') or {}
+    today_tokens = _tokens(today)
     usage = _tokens(cycle)
     usage.update({
-        'today': _tokens(today)['total'],
+        'today': today_tokens['total'],
+        'today_tokens': today_tokens,
         'percent': float(plan.get('totalPercentUsed') or 0),
+        'auto_percent': float(plan.get('autoPercentUsed') or 0),
+        'api_percent': float(plan.get('apiPercentUsed') or 0),
+        'plan_name': str(plan_info.get('planName') or 'Plan'),
+        'models': model_list,
         'top_model': max(models, key=models.get) if models else 'none',
+        'starts_at': datetime.datetime.fromtimestamp(start_ms / 1000).astimezone(),
         'resets_at': datetime.datetime.fromtimestamp(end_ms / 1000).astimezone() if end_ms else None,
         'updated_at': now,
     })
@@ -184,35 +199,45 @@ def _fetch(token):
 
 
 def get_usage():
-    """Return (usage, error). usage is the last successful snapshot or None."""
-    global _usage, _error, _last_attempt
+    """Return (usage, error). usage is the last successful snapshot or None.
+
+    The first fetch blocks; later refreshes run in the background.
+    """
+    global _last_attempt
     with _lock:
-        if _last_attempt and time.monotonic() - _last_attempt < REFRESH_SECONDS:
-            return _usage, _error
-        _last_attempt = time.monotonic()
-
-        tokens = _candidate_tokens()
-        if not tokens:
-            _error = 'no login'
-            logger.warning('Cursor usage: no valid Cursor session found. Sign in with the Cursor CLI.')
-            return _usage, _error
-
-        for token in tokens:
-            try:
-                _usage = _fetch(token)
-                _error = None
-                return _usage, _error
-            except requests.HTTPError as e:
-                status = e.response.status_code if e.response is not None else 0
-                _error = 'auth err' if status in (401, 403) else 'api err'
-                logger.warning(f'Cursor usage: request failed with HTTP {status}')
-                if status not in (401, 403):
-                    break
-            except Exception as e:
-                _error = 'offline'
-                logger.warning(f'Cursor usage: {type(e).__name__}')
-                break
+        if not _last_attempt:
+            _last_attempt = time.monotonic()
+            _refresh()
+        elif time.monotonic() - _last_attempt >= REFRESH_SECONDS:
+            _last_attempt = time.monotonic()
+            threading.Thread(target=_refresh, name='CursorUsage', daemon=True).start()
         return _usage, _error
+
+
+def _refresh():
+    global _usage, _error
+    tokens = _candidate_tokens()
+    if not tokens:
+        _error = 'no login'
+        logger.warning('Cursor usage: no valid Cursor session found. Sign in with the Cursor CLI.')
+        return _usage, _error
+
+    for token in tokens:
+        try:
+            _usage = _fetch(token)
+            _error = None
+            return _usage, _error
+        except requests.HTTPError as e:
+            status = e.response.status_code if e.response is not None else 0
+            _error = 'auth err' if status in (401, 403) else 'api err'
+            logger.warning(f'Cursor usage: request failed with HTTP {status}')
+            if status not in (401, 403):
+                break
+        except Exception as e:
+            _error = 'offline'
+            logger.warning(f'Cursor usage: {type(e).__name__}')
+            break
+    return _usage, _error
 
 
 def format_tokens(count):

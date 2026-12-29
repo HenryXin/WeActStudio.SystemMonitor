@@ -172,6 +172,22 @@ class CursorResetDate(_CursorUsageSensor):
         return f'{months[resets_at.month - 1]} {resets_at.day}'
 
 
+class CursorUsagePages(_CursorUsageSensor):
+    """Cycles through pages of usage details below the theme header."""
+    page = 0
+
+    def as_numeric(self) -> float:
+        from library import cursor_usage_view
+        from library.display import display
+        image = cursor_usage_view.render(self.usage, self.error, CursorUsagePages.page)
+        display.lcd.DisplayPILImage(image, 0, cursor_usage_view.TOP)
+        CursorUsagePages.page = (CursorUsagePages.page + 1) % len(cursor_usage_view.PAGES)
+        return None
+
+    def as_string(self) -> str:
+        return None
+
+
 class CursorUsageStatus(_CursorUsageSensor):
     def as_string(self) -> str:
         if self.error:
